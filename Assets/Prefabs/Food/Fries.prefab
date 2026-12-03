@@ -86,6 +86,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a78e6aa53500f453293077381a21b226, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8269108118874568751}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a78e6aa53500f453293077381a21b226, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1926642489907771203}
     - targetCorrespondingSourceObject: {fileID: -2751841459878512889, guid: a78e6aa53500f453293077381a21b226, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1740547665927132689}
@@ -339,3 +342,16 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 18446744073709551615
+--- !u!114 &1926642489907771203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843422800149207366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e915d1fa1be70e941a630764049476d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FoodItem
+  foodType: 1
