@@ -52,37 +52,54 @@ public class PickupItem : NetworkBehaviour
         HeldBy.OnValueChanged -= OnHeldByChanged;
     }
 
-    private void OnHeldByChanged(ulong previous, ulong current)
+    
+private void OnHeldByChanged(ulong previous, ulong current)
 {
     bool held = current != ulong.MaxValue;
 
+    // Identify the player who picked up or dropped the item.
+    ulong playerId = held ? current : previous;
+
+    if (NetworkManager.Singleton != null &&
+        playerId != ulong.MaxValue)
+    {
+        NetworkObject playerObject =
+            NetworkManager.Singleton.SpawnManager
+                .GetPlayerNetworkObject(playerId);
+
+        if (playerObject != null)
+        {
+            DirectionalSpriteAnimator animator =
+                playerObject.GetComponentInChildren<DirectionalSpriteAnimator>();
+
+            if (animator != null && animator.IsOwner)
+            {
+                animator.SetCarrying(held);
+            }
+        }
+    }
+
     if (held)
     {
-        //clear velocities before changing physics settings
         _rb.linearVelocity = Vector3.zero;
         _rb.angularVelocity = Vector3.zero;
 
-        //temporarily clears rigidbodies while holding so my shit doesnt go flying
         _rb.detectCollisions = false;
         _rb.isKinematic = true;
 
-        //disable the item's collider while held
         _col.enabled = false;
-
         _rb.interpolation = RigidbodyInterpolation.None;
     }
     else
     {
-        //restore the Rigidbody when dropped
         _rb.detectCollisions = true;
         _rb.isKinematic = false;
 
-        //restore the item's collider
         _col.enabled = true;
-
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
 }
+
 
     private void LateUpdate()
     {
