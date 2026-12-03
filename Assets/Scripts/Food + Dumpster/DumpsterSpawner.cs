@@ -26,6 +26,8 @@ public class DumpsterSpawner : NetworkBehaviour
 
     private float spawnTimer = 0f;
 
+    private DirectionalSpriteAnimator localAnimator;
+
     [Header("Interaction UI")]
 [SerializeField] private TextMeshProUGUI interactionPrompt;
 
@@ -40,6 +42,12 @@ public class DumpsterSpawner : NetworkBehaviour
 
     if (!localPlayer.IsOwner)
         return;
+
+        // Update the digging animation while F is held
+if (localAnimator != null)
+{
+    localAnimator.SetDigging(Input.GetKey(KeyCode.F));
+}
 
     if (Input.GetKeyDown(KeyCode.E))
     {
@@ -78,6 +86,9 @@ else
         playerInside = true;
         spawnTimer = 0f;
 
+        localAnimator =
+            player.GetComponentInChildren<DirectionalSpriteAnimator>();
+
         if (interactionPrompt != null)
         {
             interactionPrompt.gameObject.SetActive(true);
@@ -95,9 +106,16 @@ else
 
     if (player != null && player == localPlayer)
     {
-        playerInside = false;
-        localPlayer = null;
-        spawnTimer = 0f;
+        // Stop digging when leaving the dumpster.
+if (localAnimator != null)
+{
+    localAnimator.SetDigging(false);
+}
+
+playerInside = false;
+localPlayer = null;
+localAnimator = null;
+spawnTimer = 0f;
 
         if (interactionPrompt != null)
         {
