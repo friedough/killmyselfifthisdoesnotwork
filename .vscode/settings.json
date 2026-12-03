@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "KILLLMYSELFIFTHISDOESNOTWORK.slnx"
+    "dotnet.defaultSolution": "killmyselfifthisdoesnotwork.slnx"
 }
