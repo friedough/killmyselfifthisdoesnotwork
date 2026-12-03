@@ -75,6 +75,5 @@ public class NPCSpawner : MonoBehaviour
 
         networkObject.Spawn();
 
-        Debug.Log("NPC spawned successfully!");
     }
 }
