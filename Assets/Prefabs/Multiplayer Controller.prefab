@@ -112,7 +112,7 @@ MonoBehaviour:
     m_Value: 10
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -568,9 +568,10 @@ GameObject:
   - component: {fileID: 2777595174383168464}
   - component: {fileID: 1136474072527985140}
   - component: {fileID: 5186332602126272195}
+  - component: {fileID: -2711033489264812480}
   m_Layer: 8
   m_Name: Multiplayer Controller
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -965,6 +966,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerNetworkBridge
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &-2711033489264812480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4688565802699289721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58d8b9059d9c3444db4bef164d496615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  ShowTopMostFoldoutHeaderGroup: 1
+  carPrefab: {fileID: 2414188092439457234, guid: c44a5788155e17b45a1a4f952db71966, type: 3}
 --- !u!1 &5249471087407706752
 GameObject:
   m_ObjectHideFlags: 0

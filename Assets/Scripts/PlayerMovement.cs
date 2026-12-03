@@ -68,46 +68,10 @@ public class PlayerMovement : MonoBehaviour
 
     private IEnumerator BlendToPlayerCamera()
     {
-        var mainCam = Camera.main;
-        var brain = mainCam != null ? mainCam.GetComponent<CinemachineBrain>() : null;
-
         if (_playerVCam != null)
             _playerVCam.enabled = true;
 
         yield return null;
-
-        if (brain != null)
-        {
-            float elapsed = 0f;
-            while (brain.IsBlending && elapsed < 5f)
-            {
-                elapsed += Time.deltaTime;
-                yield return null;
-            }
-        }
-
-        if (brain != null) brain.enabled = false;
-        if (mainCam != null) mainCam.enabled = false;
-
-        if (mainCam != null && mainCam.TryGetComponent<AudioListener>(out var mainListener))
-            mainListener.enabled = false;
-
-        if (_playerCamera != null)
-        {
-            int fpvLayer = LayerMask.NameToLayer("FPV Cull");
-            if (fpvLayer != -1)
-                _playerCamera.cullingMask &= ~(1 << fpvLayer);
-
-            _playerCamera.nearClipPlane = 0.1f;
-
-            if (_playerCamera.TryGetComponent<UniversalAdditionalCameraData>(out var urpData))
-                urpData.renderPostProcessing = true;
-
-            _playerCamera.enabled = true;
-
-            if (_playerCamera.TryGetComponent<AudioListener>(out var listener))
-                listener.enabled = true;
-        }
 
         _isPlaying = true;
     }

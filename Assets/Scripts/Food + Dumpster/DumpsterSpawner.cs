@@ -81,7 +81,7 @@ else
         if (interactionPrompt != null)
         {
             interactionPrompt.gameObject.SetActive(true);
-            interactionPrompt.text = "HOLD F TO SEARCH";
+            interactionPrompt.text = "(F) RUMMAGE";
         }
 
         Debug.Log("HOLD F to search the dumpster!");
